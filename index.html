@@ -1,0 +1,2273 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chem-Portal: Chemical Reactions, Acids, Bases & Environmental Impact</title>
+<style>
+/* ===== TEACHER EDIT CONFIG - see script tag below ===== */
+
+/* ===== CSS VARIABLES & THEMING ===== */
+:root {
+  --bg-primary: #0a0e1a;
+  --bg-secondary: #111827;
+  --bg-card: #1a2235;
+  --bg-card-hover: #1e2a40;
+  --border: #2a3550;
+  --border-accent: #3a4a6a;
+  --text-primary: #e8f0fe;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-blue: #4f8ef7;
+  --accent-purple: #a78bfa;
+  --accent-green: #34d399;
+  --accent-orange: #fb923c;
+  --accent-red: #f87171;
+  --accent-yellow: #fbbf24;
+  --accent-teal: #2dd4bf;
+  --gradient-1: linear-gradient(135deg, #4f8ef7, #a78bfa);
+  --gradient-2: linear-gradient(135deg, #34d399, #4f8ef7);
+  --gradient-3: linear-gradient(135deg, #fb923c, #f87171);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.4);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.5);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --sidebar-w: 260px;
+  --nav-h: 64px;
+  --font-display: 'Courier New', monospace;
+  --font-body: Georgia, 'Times New Roman', serif;
+  --transition: 0.25s cubic-bezier(0.4,0,0.2,1);
+}
+[data-theme="light"] {
+  --bg-primary: #f0f4ff;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8faff;
+  --border: #dde3f0;
+  --border-accent: #b8c4e0;
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 20px rgba(0,0,0,0.12);
+  --shadow-lg: 0 8px 40px rgba(0,0,0,0.15);
+}
+
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background var(--transition), color var(--transition);
+}
+button { cursor: pointer; font-family: var(--font-body); }
+textarea, input { font-family: var(--font-body); }
+a { color: var(--accent-blue); text-decoration: none; }
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--border-accent); border-radius: 3px; }
+
+/* ===== LAYOUT ===== */
+#app { display: flex; min-height: 100vh; }
+
+/* ===== SIDEBAR ===== */
+#sidebar {
+  width: var(--sidebar-w);
+  background: var(--bg-secondary);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  z-index: 100;
+  transition: transform var(--transition), width var(--transition);
+  overflow-y: auto;
+}
+#sidebar-logo {
+  padding: 24px 20px 16px;
+  border-bottom: 1px solid var(--border);
+}
+#sidebar-logo h1 {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--accent-blue);
+  text-transform: uppercase;
+  line-height: 1.3;
+}
+#sidebar-logo p {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  font-family: var(--font-display);
+}
+#progress-section {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+#progress-section .prog-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+#progress-bar-outer {
+  height: 6px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+#progress-bar-inner {
+  height: 100%;
+  background: var(--gradient-1);
+  border-radius: 3px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+nav#main-nav { padding: 12px 0; flex: 1; }
+nav#main-nav .nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 20px;
+  cursor: pointer;
+  transition: all var(--transition);
+  border-left: 3px solid transparent;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
+}
+nav#main-nav .nav-item:hover {
+  background: var(--bg-card);
+  color: var(--text-primary);
+}
+nav#main-nav .nav-item.active {
+  background: var(--bg-card);
+  color: var(--accent-blue);
+  border-left-color: var(--accent-blue);
+}
+nav#main-nav .nav-item .nav-icon {
+  font-size: 1rem;
+  width: 20px;
+  text-align: center;
+}
+nav#main-nav .nav-item .nav-check {
+  margin-left: auto;
+  font-size: 0.75rem;
+  color: var(--accent-green);
+}
+#sidebar-footer {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ===== TOP BAR ===== */
+#topbar {
+  position: fixed;
+  top: 0;
+  left: var(--sidebar-w);
+  right: 0;
+  height: var(--nav-h);
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  z-index: 90;
+  transition: left var(--transition);
+}
+#topbar-title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+}
+#topbar-actions { display: flex; align-items: center; gap: 12px; }
+.icon-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  width: 38px; height: 38px;
+  border-radius: var(--radius-sm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  transition: all var(--transition);
+}
+.icon-btn:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+#hamburger { display: none; }
+
+/* ===== MAIN CONTENT ===== */
+#main-content {
+  margin-left: var(--sidebar-w);
+  margin-top: var(--nav-h);
+  flex: 1;
+  min-height: calc(100vh - var(--nav-h));
+  padding: 32px 36px;
+  transition: margin-left var(--transition);
+}
+
+/* ===== SECTION CARDS ===== */
+.section-page { display: none; }
+.section-page.active { display: block; }
+.section-header {
+  margin-bottom: 32px;
+}
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 0.72rem;
+  font-family: var(--font-display);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 12px;
+}
+.section-header h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+.section-header p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 640px;
+}
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  margin-bottom: 20px;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+.card:hover { border-color: var(--border-accent); }
+.card h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  color: var(--accent-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+  border: none;
+  transition: all var(--transition);
+  text-transform: uppercase;
+}
+.btn-primary {
+  background: var(--gradient-1);
+  color: white;
+}
+.btn-primary:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-secondary {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+}
+.btn-secondary:hover { border-color: var(--accent-blue); color: var(--accent-blue); }
+.btn-success {
+  background: linear-gradient(135deg, #34d399, #059669);
+  color: white;
+}
+.btn-danger {
+  background: linear-gradient(135deg, #f87171, #dc2626);
+  color: white;
+}
+.btn-sm { padding: 7px 14px; font-size: 0.78rem; }
+
+/* ===== TEXTAREA & INPUT ===== */
+textarea, input[type="text"], input[type="number"] {
+  width: 100%;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  padding: 12px 16px;
+  font-size: 0.9rem;
+  transition: border-color var(--transition);
+  resize: vertical;
+  outline: none;
+}
+textarea:focus, input[type="text"]:focus, input[type="number"]:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(79,142,247,0.15);
+}
+textarea { min-height: 120px; }
+
+/* ===== SECTION 1: EVERYDAY CHANGES ===== */
+.journal-prompts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.prompt-chip {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  text-align: left;
+}
+.prompt-chip:hover {
+  border-color: var(--accent-purple);
+  color: var(--accent-purple);
+  background: rgba(167,139,250,0.06);
+}
+#observations-display {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  min-height: 80px;
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* ===== SECTION 2: STATUE OF LIBERTY ===== */
+.engage-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: start;
+}
+@media(max-width: 768px) { .engage-layout { grid-template-columns: 1fr; } }
+.statue-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+.mc-option {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: all var(--transition);
+  font-size: 0.88rem;
+  text-align: left;
+  width: 100%;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+.mc-option:hover { border-color: var(--accent-blue); background: rgba(79,142,247,0.06); }
+.mc-option.correct { border-color: var(--accent-green); background: rgba(52,211,153,0.1); color: var(--accent-green); }
+.mc-option.wrong { border-color: var(--accent-red); background: rgba(248,113,113,0.1); color: var(--accent-red); }
+.feedback-box {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  display: none;
+  animation: slideIn 0.3s ease;
+}
+.feedback-box.show { display: block; }
+.feedback-box.success { background: rgba(52,211,153,0.12); border: 1px solid var(--accent-green); color: var(--accent-green); }
+.feedback-box.error { background: rgba(248,113,113,0.12); border: 1px solid var(--accent-red); color: var(--accent-red); }
+
+/* ===== SECTION 3: DRAG & DROP LAB ===== */
+.lab-instructions {
+  background: rgba(251,146,60,0.08);
+  border: 1px solid rgba(251,146,60,0.3);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 0.85rem;
+  color: var(--accent-orange);
+  margin-bottom: 20px;
+}
+.solutions-rack {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+.solution-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 16px;
+  text-align: center;
+  cursor: pointer;
+  transition: all var(--transition);
+  user-select: none;
+  width: 130px;
+  position: relative;
+}
+.solution-card.selected {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(79,142,247,0.2);
+  transform: translateY(-4px);
+}
+.solution-card.placed { opacity: 0.4; pointer-events: none; }
+.solution-card .flask-icon { font-size: 2.2rem; margin-bottom: 8px; }
+.solution-card .sol-name { font-size: 0.8rem; font-weight: 700; font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.05em; }
+.drop-zones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+@media(max-width:600px) { .drop-zones { grid-template-columns: 1fr; } }
+.drop-zone {
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px 12px;
+  text-align: center;
+  min-height: 100px;
+  transition: all var(--transition);
+  cursor: pointer;
+}
+.drop-zone.highlight { border-color: var(--accent-blue); background: rgba(79,142,247,0.06); }
+.drop-zone.correct-drop { border-color: var(--accent-green); background: rgba(52,211,153,0.08); border-style: solid; }
+.drop-zone.wrong-drop { border-color: var(--accent-red); background: rgba(248,113,113,0.08); border-style: solid; animation: shake 0.4s ease; }
+.drop-zone-label { font-size: 0.88rem; font-weight: 700; font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-secondary); margin-bottom: 4px; }
+.drop-zone-hint { font-size: 0.72rem; color: var(--text-muted); }
+.drop-zone-content { margin-top: 10px; font-size: 0.8rem; min-height: 24px; }
+
+/* ===== SECTION 4: REACTION SORTING ===== */
+.equations-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 16px;
+  background: var(--bg-secondary);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  min-height: 80px;
+  margin-bottom: 20px;
+}
+.eq-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 16px;
+  font-size: 0.82rem;
+  font-family: var(--font-display);
+  cursor: pointer;
+  transition: all var(--transition);
+  user-select: none;
+}
+.eq-card:hover { border-color: var(--accent-purple); color: var(--accent-purple); }
+.eq-card.selected { border-color: var(--accent-blue); background: rgba(79,142,247,0.1); color: var(--accent-blue); }
+.eq-card.placed { opacity: 0.3; pointer-events: none; }
+.reaction-bins {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+@media(max-width:600px) { .reaction-bins { grid-template-columns: 1fr; } }
+.reaction-bin {
+  background: var(--bg-secondary);
+  border: 2px dashed var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  min-height: 100px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.reaction-bin:hover, .reaction-bin.highlight { border-color: var(--accent-purple); background: rgba(167,139,250,0.05); }
+.reaction-bin h4 { font-size: 0.82rem; font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent-purple); margin-bottom: 8px; }
+.reaction-bin .bin-items { display: flex; flex-wrap: wrap; gap: 6px; min-height: 32px; }
+.bin-eq { background: rgba(167,139,250,0.15); border: 1px solid rgba(167,139,250,0.3); border-radius: 4px; padding: 4px 10px; font-size: 0.78rem; font-family: var(--font-display); }
+.bin-eq.correct { background: rgba(52,211,153,0.15); border-color: rgba(52,211,153,0.4); color: var(--accent-green); }
+.bin-eq.wrong { background: rgba(248,113,113,0.15); border-color: rgba(248,113,113,0.4); color: var(--accent-red); }
+
+/* ===== BADGE ===== */
+.badge-container {
+  text-align: center;
+  padding: 32px;
+  display: none;
+}
+.badge-container.show { display: block; animation: popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275); }
+.badge-svg { margin: 0 auto; display: block; }
+
+/* ===== SECTION 5: ENVIRONMENT ===== */
+.tabs-header {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--border);
+}
+.tab-btn {
+  padding: 10px 18px;
+  font-size: 0.8rem;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+  margin-bottom: -1px;
+}
+.tab-btn:hover { color: var(--text-primary); }
+.tab-btn.active { color: var(--accent-teal); border-bottom-color: var(--accent-teal); }
+.tab-content { display: none; padding: 20px 0; }
+.tab-content.active { display: block; }
+.case-study-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; }
+@media(max-width:600px) { .case-study-grid { grid-template-columns: 1fr; } }
+.case-visual {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  min-height: 160px;
+}
+.reaction-pill {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(167,139,250,0.12);
+  border: 1px solid rgba(167,139,250,0.3);
+  border-radius: 20px;
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-family: var(--font-display);
+  color: var(--accent-purple);
+  margin-top: 8px;
+}
+
+/* ===== SECTION 6: QUIZ ===== */
+#quiz-start-screen { text-align: center; padding: 40px 0; }
+.quiz-icon { font-size: 4rem; margin-bottom: 16px; }
+#quiz-container { display: none; }
+.quiz-progress-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 2px;
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+.quiz-progress-fill {
+  height: 100%;
+  background: var(--gradient-1);
+  transition: width 0.4s ease;
+  border-radius: 2px;
+}
+.question-num {
+  font-size: 0.78rem;
+  font-family: var(--font-display);
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+.question-text {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+.quiz-options { display: grid; gap: 10px; }
+.quiz-option {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 18px;
+  cursor: pointer;
+  transition: all var(--transition);
+  font-size: 0.9rem;
+  text-align: left;
+  color: var(--text-primary);
+}
+.quiz-option:hover:not(:disabled) { border-color: var(--accent-blue); background: rgba(79,142,247,0.06); }
+.quiz-option.selected-correct { border-color: var(--accent-green); background: rgba(52,211,153,0.1); color: var(--accent-green); }
+.quiz-option.selected-wrong { border-color: var(--accent-red); background: rgba(248,113,113,0.1); color: var(--accent-red); }
+.quiz-option.show-correct { border-color: var(--accent-green); background: rgba(52,211,153,0.06); }
+.quiz-option:disabled { cursor: default; }
+#quiz-timer-display {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--accent-orange);
+  font-weight: 700;
+  display: none;
+}
+#quiz-results { display: none; text-align: center; padding: 32px 0; }
+.score-circle {
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: var(--gradient-1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  box-shadow: 0 0 40px rgba(79,142,247,0.3);
+}
+.score-number { font-size: 2rem; font-weight: 700; color: white; line-height: 1; }
+.score-label { font-size: 0.7rem; color: rgba(255,255,255,0.7); font-family: var(--font-display); text-transform: uppercase; }
+
+/* ===== CONFETTI ===== */
+#confetti-container {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 999;
+  overflow: hidden;
+  display: none;
+}
+.confetti-piece {
+  position: absolute;
+  top: -20px;
+  width: 10px; height: 10px;
+  animation: confettiFall linear forwards;
+}
+
+/* ===== SECTION 7: HOME SCIENCE HUNT ===== */
+.hunt-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+@media(max-width:600px) { .hunt-grid { grid-template-columns: 1fr; } }
+.hunt-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 20px;
+}
+.hunt-card h4 { font-family: var(--font-display); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; }
+.hunt-card.acid h4 { color: var(--accent-red); }
+.hunt-card.base h4 { color: var(--accent-blue); }
+.field-group { margin-bottom: 12px; }
+.field-label { font-size: 0.78rem; font-family: var(--font-display); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+
+/* ===== TEACHER MODAL ===== */
+#teacher-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  backdrop-filter: blur(4px);
+}
+#teacher-modal.show { display: flex; }
+#teacher-modal-inner {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 680px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 32px;
+  position: relative;
+}
+.modal-close {
+  position: absolute;
+  top: 20px; right: 20px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  width: 32px; height: 32px;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: all var(--transition);
+}
+.modal-close:hover { color: var(--accent-red); border-color: var(--accent-red); }
+.modal-section { margin-bottom: 28px; }
+.modal-section h3 { font-size: 0.85rem; font-family: var(--font-display); text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-orange); margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+.teacher-groups-output {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  font-size: 0.85rem;
+  line-height: 1.8;
+  min-height: 60px;
+  white-space: pre-wrap;
+  font-family: var(--font-display);
+  margin-top: 12px;
+}
+.timer-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  #sidebar, #topbar, #teacher-modal, #confetti-container, .no-print { display: none !important; }
+  #main-content { margin: 0; padding: 16px; }
+  body { background: white; color: black; }
+  .card { border: 1px solid #ccc; box-shadow: none; page-break-inside: avoid; }
+  .section-page { display: block !important; margin-bottom: 32px; }
+  .section-page:not(#s-printable) { display: none !important; }
+  #s-printable { display: block !important; }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.5) rotate(-10deg); }
+  to { opacity: 1; transform: scale(1) rotate(0deg); }
+}
+@keyframes confettiFall {
+  to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.section-page.active { animation: fadeInUp 0.35s ease; }
+.glow { animation: glowPulse 2s ease infinite; }
+@keyframes glowPulse {
+  0%,100% { box-shadow: 0 0 20px rgba(79,142,247,0.2); }
+  50% { box-shadow: 0 0 40px rgba(79,142,247,0.5); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width: 900px) {
+  :root { --sidebar-w: 0px; }
+  #sidebar { transform: translateX(-260px); width: 260px; }
+  #sidebar.open { transform: translateX(0); }
+  #topbar { left: 0; }
+  #main-content { margin-left: 0; padding: 20px 16px; }
+  #hamburger { display: flex; }
+}
+@media(max-width: 480px) {
+  #main-content { padding: 16px 12px; }
+  .section-header h2 { font-size: 1.5rem; }
+}
+
+/* ===== MISC ===== */
+.divider { height: 1px; background: var(--border); margin: 20px 0; }
+.tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.72rem;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.tag-blue { background: rgba(79,142,247,0.12); color: var(--accent-blue); border: 1px solid rgba(79,142,247,0.3); }
+.tag-green { background: rgba(52,211,153,0.12); color: var(--accent-green); border: 1px solid rgba(52,211,153,0.3); }
+.tag-orange { background: rgba(251,146,60,0.12); color: var(--accent-orange); border: 1px solid rgba(251,146,60,0.3); }
+.tag-red { background: rgba(248,113,113,0.12); color: var(--accent-red); border: 1px solid rgba(248,113,113,0.3); }
+.tag-purple { background: rgba(167,139,250,0.12); color: var(--accent-purple); border: 1px solid rgba(167,139,250,0.3); }
+.tag-teal { background: rgba(45,212,191,0.12); color: var(--accent-teal); border: 1px solid rgba(45,212,191,0.3); }
+.info-box {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.87rem;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+.info-box.blue { background: rgba(79,142,247,0.08); border: 1px solid rgba(79,142,247,0.25); color: var(--text-secondary); }
+.info-box.purple { background: rgba(167,139,250,0.08); border: 1px solid rgba(167,139,250,0.25); color: var(--text-secondary); }
+.check-list { list-style: none; }
+.check-list li { padding: 6px 0; font-size: 0.88rem; color: var(--text-secondary); display: flex; align-items: flex-start; gap: 10px; line-height: 1.5; }
+.check-list li::before { content: "▸"; color: var(--accent-green); flex-shrink: 0; margin-top: 2px; }
+.complete-btn-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-top: 20px; }
+.saved-badge { font-size: 0.78rem; font-family: var(--font-display); color: var(--accent-green); display: none; align-items: center; gap: 6px; }
+.saved-badge.show { display: flex; animation: slideIn 0.3s ease; }
+</style>
+</head>
+<body>
+
+<!-- ===== CONFETTI ===== -->
+<div id="confetti-container"></div>
+
+<!-- ===== TEACHER MODAL ===== -->
+<div id="teacher-modal">
+  <div id="teacher-modal-inner">
+    <button class="modal-close" onclick="closeTeacherModal()">✕</button>
+    <h2 style="font-family:var(--font-display);font-size:1.1rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent-orange);margin-bottom:8px;">⚗ Teacher Dashboard</h2>
+    <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:24px;font-family:var(--font-display);">Grade 10 Science — Chem-Portal Tools</p>
+
+    <div class="modal-section">
+      <h3>👥 Team Randomizer</h3>
+      <div class="field-group">
+        <div class="field-label">Paste student names (one per line)</div>
+        <textarea id="student-names-input" rows="5" placeholder="Juan&#10;Maria&#10;Carlos&#10;Ana&#10;..."></textarea>
+      </div>
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+        <div style="flex:1;min-width:120px;">
+          <div class="field-label">Number of Groups</div>
+          <input type="number" id="num-groups" value="4" min="2" max="20" style="max-width:100px;">
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="generateGroups()" style="margin-top:18px;">Generate Groups</button>
+        <button class="btn btn-secondary btn-sm" onclick="copyGroups()" style="margin-top:18px;">Copy</button>
+      </div>
+      <div id="groups-output" class="teacher-groups-output">Groups will appear here...</div>
+    </div>
+
+    <div class="modal-section">
+      <h3>⏱ Quiz Timer Controls</h3>
+      <div class="timer-controls">
+        <div>
+          <div class="field-label">Duration (minutes)</div>
+          <input type="number" id="timer-minutes" value="10" min="1" max="60" style="max-width:80px;">
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="enableTimer()">Enable Timer</button>
+        <button class="btn btn-secondary btn-sm" onclick="disableTimer()">Disable Timer</button>
+        <span id="timer-status" style="font-size:0.78rem;color:var(--text-muted);font-family:var(--font-display);">Timer: OFF</span>
+      </div>
+    </div>
+
+    <div class="modal-section">
+      <h3>📋 Quiz Question Bank Preview</h3>
+      <p style="font-size:0.8rem;color:var(--text-muted);line-height:1.6;">The quiz pulls from <strong style="color:var(--text-primary);">TEACHER_CONFIG.quizQuestions</strong> in the script. Edit that object to customize questions, options, and correct answers. There are currently <span id="q-count" style="color:var(--accent-orange);font-weight:700;"></span> questions configured.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SIDEBAR ===== -->
+<div id="sidebar">
+  <div id="sidebar-logo">
+    <h1>⚗ Chem-Portal</h1>
+    <p>Grade 10 Science Laboratory</p>
+  </div>
+  <div id="progress-section">
+    <div class="prog-label">
+      <span>Overall Progress</span>
+      <span id="progress-pct">0%</span>
+    </div>
+    <div id="progress-bar-outer">
+      <div id="progress-bar-inner"></div>
+    </div>
+  </div>
+  <nav id="main-nav">
+    <div class="nav-item active" data-section="s1" onclick="showSection('s1',this)">
+      <span class="nav-icon">🔭</span>
+      <span>1. Everyday Changes</span>
+      <span class="nav-check" id="check-s1">✓</span>
+    </div>
+    <div class="nav-item" data-section="s2" onclick="showSection('s2',this)">
+      <span class="nav-icon">🗽</span>
+      <span>2. Famous Color Change</span>
+      <span class="nav-check" id="check-s2">✓</span>
+    </div>
+    <div class="nav-item" data-section="s3" onclick="showSection('s3',this)">
+      <span class="nav-icon">🧪</span>
+      <span>3. Micro-Lab Challenge</span>
+      <span class="nav-check" id="check-s3">✓</span>
+    </div>
+    <div class="nav-item" data-section="s4" onclick="showSection('s4',this)">
+      <span class="nav-icon">🔬</span>
+      <span>4. Reaction Sorting</span>
+      <span class="nav-check" id="check-s4">✓</span>
+    </div>
+    <div class="nav-item" data-section="s5" onclick="showSection('s5',this)">
+      <span class="nav-icon">🌍</span>
+      <span>5. Chemistry & Environment</span>
+      <span class="nav-check" id="check-s5">✓</span>
+    </div>
+    <div class="nav-item" data-section="s6" onclick="showSection('s6',this)">
+      <span class="nav-icon">📝</span>
+      <span>6. Quiz Mode</span>
+      <span class="nav-check" id="check-s6">✓</span>
+    </div>
+    <div class="nav-item" data-section="s7" onclick="showSection('s7',this)">
+      <span class="nav-icon">🏠</span>
+      <span>7. Home Science Hunt</span>
+      <span class="nav-check" id="check-s7">✓</span>
+    </div>
+  </nav>
+  <div id="sidebar-footer">
+    <button class="btn btn-secondary btn-sm" onclick="openTeacherModal()">🔐 Teacher Tools</button>
+    <button class="btn btn-secondary btn-sm" onclick="resetProgress()">🔄 Reset Progress</button>
+  </div>
+</div>
+
+<!-- ===== TOP BAR ===== -->
+<div id="topbar">
+  <div style="display:flex;align-items:center;gap:12px;">
+    <button class="icon-btn" id="hamburger" onclick="toggleSidebar()">☰</button>
+    <span id="topbar-title">Elicit: Everyday Changes</span>
+  </div>
+  <div id="topbar-actions">
+    <span id="quiz-timer-display">⏱ <span id="timer-countdown">--:--</span></span>
+    <button class="icon-btn" title="Print Lab Report" onclick="printReport()">🖨</button>
+    <button class="icon-btn" title="Toggle Theme" onclick="toggleTheme()">🌙</button>
+  </div>
+</div>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main id="main-content">
+
+  <!-- PRINT SECTION (hidden, built on demand) -->
+  <div id="s-printable" class="section-page" style="display:none;">
+    <div class="section-header">
+      <h2>📋 My Lab Report</h2>
+      <p>Compiled Summary — Grade 10 Science: Chemical Reactions</p>
+    </div>
+    <div id="printable-content"></div>
+  </div>
+
+  <!-- ===== SECTION 1: EVERYDAY CHANGES ===== -->
+  <section id="s1" class="section-page active">
+    <div class="section-header">
+      <div class="section-badge"><span>🔭</span> Section 1 — Elicit</div>
+      <h2>Everyday Changes</h2>
+      <p>Look around you — chemistry happens everywhere! A sliced apple turning brown, iron rusting on a rooftop, milk souring overnight. What did you observe? Start your scientific thinking here.</p>
+    </div>
+
+    <div class="card">
+      <h3>🌟 Quick-Start Prompts</h3>
+      <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:12px;">Click a prompt to fill the journal, or write your own observation:</p>
+      <div class="journal-prompts">
+        <button class="prompt-chip" onclick="fillPrompt(this)">🍎 Sliced fruit turning brown when left out</button>
+        <button class="prompt-chip" onclick="fillPrompt(this)">🏚 Metal roof turning orange-brown with rust</button>
+        <button class="prompt-chip" onclick="fillPrompt(this)">🥛 Milk souring and curdling in heat</button>
+        <button class="prompt-chip" onclick="fillPrompt(this)">🕯 Candle wax melting and flame burning</button>
+        <button class="prompt-chip" onclick="fillPrompt(this)">🌿 Leaves changing color and falling in autumn</button>
+        <button class="prompt-chip" onclick="fillPrompt(this)">🥗 Vinegar smell in salad dressing</button>
+      </div>
+      <div class="field-label" style="margin-bottom:8px;">✏ My Observation Journal</div>
+      <textarea id="journal-text" placeholder="Describe what changes you observed. Is it a physical change or chemical change? What evidence supports your answer? Think about: color, smell, texture, temperature, gas production..."></textarea>
+      <div class="complete-btn-row">
+        <button class="btn btn-primary" onclick="saveObservation()">💾 Save Observation</button>
+        <div class="saved-badge" id="obs-saved">✓ Saved!</div>
+      </div>
+    </div>
+
+    <div class="card" id="observations-card" style="display:none;">
+      <h3>📖 My Saved Observation</h3>
+      <div id="observations-display"></div>
+      <div style="margin-top:12px;display:flex;gap:8px;">
+        <span class="tag tag-green">Evidence of Chemical Change</span>
+        <span class="tag tag-blue">Scientific Observation</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🧠 Quick Science Fact</h3>
+      <ul class="check-list">
+        <li><strong>Physical change:</strong> No new substance is formed (melting ice, cutting paper).</li>
+        <li><strong>Chemical change:</strong> A new substance IS formed. Look for color change, gas, precipitate, temperature change, or light.</li>
+        <li>Rusting, burning, and souring are ALL chemical changes!</li>
+      </ul>
+      <div class="complete-btn-row">
+        <button class="btn btn-success" onclick="completeSection('s1')">✅ Mark Section Complete</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 2: ENGAGE ===== -->
+  <section id="s2" class="section-page">
+    <div class="section-header">
+      <div class="section-badge"><span>🗽</span> Section 2 — Engage</div>
+      <h2>A Famous Color Change</h2>
+      <p>The Statue of Liberty stands as one of the world's most iconic chemical reactions. What turned a copper statue green?</p>
+    </div>
+
+    <div class="engage-layout">
+      <div>
+        <div class="card statue-container">
+          <!-- SVG Statue of Liberty -->
+          <svg width="160" height="220" viewBox="0 0 160 220" xmlns="http://www.w3.org/2000/svg" class="badge-svg">
+            <defs>
+              <linearGradient id="cuGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#5fb878"/>
+                <stop offset="100%" style="stop-color:#2d8c55"/>
+              </linearGradient>
+              <linearGradient id="baseGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#8899bb"/>
+                <stop offset="100%" style="stop-color:#556688"/>
+              </linearGradient>
+            </defs>
+            <!-- Pedestal -->
+            <rect x="30" y="170" width="100" height="50" rx="4" fill="url(#baseGrad)" opacity="0.9"/>
+            <rect x="40" y="160" width="80" height="18" rx="3" fill="url(#baseGrad)"/>
+            <!-- Robe lower -->
+            <ellipse cx="80" cy="155" rx="36" ry="16" fill="url(#cuGrad)"/>
+            <rect x="44" y="100" width="72" height="60" rx="6" fill="url(#cuGrad)"/>
+            <!-- Robe folds -->
+            <line x1="56" y1="110" x2="52" y2="158" stroke="#3a9955" stroke-width="2" opacity="0.5"/>
+            <line x1="70" y1="108" x2="68" y2="158" stroke="#3a9955" stroke-width="2" opacity="0.5"/>
+            <line x1="90" y1="108" x2="92" y2="158" stroke="#3a9955" stroke-width="2" opacity="0.5"/>
+            <line x1="104" y1="110" x2="108" y2="158" stroke="#3a9955" stroke-width="2" opacity="0.5"/>
+            <!-- Arm with torch -->
+            <line x1="110" y1="112" x2="128" y2="82" stroke="url(#cuGrad)" stroke-width="10" stroke-linecap="round"/>
+            <!-- Torch -->
+            <rect x="123" y="64" width="10" height="22" rx="3" fill="#5fb878"/>
+            <ellipse cx="128" cy="62" rx="8" ry="5" fill="#fbbf24" opacity="0.9"/>
+            <ellipse cx="128" cy="58" rx="5" ry="7" fill="#fb923c" opacity="0.8"/>
+            <ellipse cx="128" cy="54" rx="3" ry="5" fill="#fbbf24" opacity="0.9"/>
+            <!-- Neck -->
+            <rect x="70" y="88" width="20" height="16" rx="4" fill="url(#cuGrad)"/>
+            <!-- Head -->
+            <ellipse cx="80" cy="80" rx="18" ry="20" fill="url(#cuGrad)"/>
+            <!-- Crown spikes -->
+            <polygon points="62,68 66,52 70,68" fill="url(#cuGrad)"/>
+            <polygon points="72,64 77,46 82,64" fill="url(#cuGrad)"/>
+            <polygon points="84,64 89,46 94,64" fill="url(#cuGrad)"/>
+            <polygon points="92,66 96,52 100,66" fill="url(#cuGrad)"/>
+            <!-- Face details -->
+            <ellipse cx="74" cy="78" rx="3" ry="3.5" fill="#3a9955" opacity="0.4"/>
+            <ellipse cx="86" cy="78" rx="3" ry="3.5" fill="#3a9955" opacity="0.4"/>
+            <path d="M76 86 Q80 90 84 86" fill="none" stroke="#3a9955" stroke-width="1.5" opacity="0.5"/>
+            <!-- Tablet -->
+            <rect x="46" y="110" width="28" height="38" rx="4" fill="#4aa868" transform="rotate(-8 60 129)"/>
+            <text x="53" y="126" font-size="5" fill="#2d8c55" transform="rotate(-8 60 129)" font-family="serif">JULY IV</text>
+            <text x="54" y="133" font-size="5" fill="#2d8c55" transform="rotate(-8 60 129)" font-family="serif">MDCCLXXVI</text>
+            <!-- Label -->
+            <text x="80" y="212" text-anchor="middle" font-size="9" fill="#94a3b8" font-family="monospace">Statue of Liberty</text>
+            <text x="80" y="222" text-anchor="middle" font-size="8" fill="#64748b" font-family="monospace">Copper → Green Patina</text>
+          </svg>
+        </div>
+        <div class="info-box blue" style="margin-top:16px;font-size:0.82rem;">
+          <strong>Before (1886):</strong> Shiny copper-brown color.<br>
+          <strong>After (~30 years):</strong> Famous blue-green color called <em>patina</em>.<br>
+          <strong>Chemical equation:</strong><br>
+          2Cu + CO₂ + H₂O + O₂ → Cu₂(OH)₂CO₃
+        </div>
+      </div>
+      <div>
+        <div class="card">
+          <h3>📖 Reading: The Green Giant</h3>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.8;margin-bottom:12px;">
+            When France gifted the Statue of Liberty to the United States in 1886, it gleamed like a giant copper penny. Over the following decades, exposure to oxygen, carbon dioxide, and moisture in the salty sea air caused a complex series of chemical reactions on the surface of the copper.
+          </p>
+          <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.8;margin-bottom:16px;">
+            The result was the formation of a new green compound called <strong style="color:var(--accent-teal);">copper carbonate hydroxide</strong>, commonly called <em>verdigris</em> or patina. This isn't just a color change — an entirely new chemical substance was formed! This is the hallmark of a <strong style="color:var(--accent-green);">chemical change</strong>.
+          </p>
+          <div class="divider"></div>
+          <h3>🎯 Quick Check Question</h3>
+          <p style="font-size:0.9rem;margin-bottom:14px;font-weight:600;">Which indicator BEST proves that a chemical reaction occurred in the Statue of Liberty?</p>
+          <div id="s2-options">
+            <button class="mc-option" onclick="checkAnswer(this, false)">A. The statue became larger over time</button>
+            <button class="mc-option" onclick="checkAnswer(this, true)">B. A permanent color change produced a new substance (patina)</button>
+            <button class="mc-option" onclick="checkAnswer(this, false)">C. The statue moved from France to America</button>
+            <button class="mc-option" onclick="checkAnswer(this, false)">D. The statue's mass decreased when polished</button>
+          </div>
+          <div class="feedback-box" id="s2-feedback"></div>
+          <div class="complete-btn-row">
+            <button class="btn btn-success" onclick="completeSection('s2')">✅ Mark Section Complete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3: MICRO-LAB ===== -->
+  <section id="s3" class="section-page">
+    <div class="section-header">
+      <div class="section-badge"><span>🧪</span> Section 3 — Explore</div>
+      <h2>Micro-Lab Squad Challenge</h2>
+      <p>Your team has 3 unknown solutions and red cabbage indicator. Sort them correctly into Acid, Base, or Neutral by their expected color reaction!</p>
+    </div>
+
+    <div class="lab-instructions">
+      <strong>🔴 Red Cabbage Indicator Colors:</strong> &nbsp;
+      <span class="tag tag-red">Pink/Red = Acid</span>&nbsp;
+      <span class="tag tag-teal">Blue-Green = Base</span>&nbsp;
+      <span class="tag tag-purple">Purple = Neutral</span>
+      &nbsp;|&nbsp; <strong>Tap a solution, then tap a zone to place it.</strong>
+    </div>
+
+    <div class="card">
+      <h3>🧫 Unknown Solutions</h3>
+      <div class="solutions-rack" id="solutions-rack">
+        <div class="solution-card" id="sol-vinegar" data-solution="vinegar" onclick="selectSolution(this)">
+          <div class="flask-icon">🫙</div>
+          <div style="font-size:1.5rem;margin-bottom:4px;">💧</div>
+          <div class="sol-name">Solution A</div>
+          <div style="font-size:0.7rem;color:var(--text-muted);margin-top:4px;">(Unknown)</div>
+        </div>
+        <div class="solution-card" id="sol-baking" data-solution="baking" onclick="selectSolution(this)">
+          <div class="flask-icon">🫙</div>
+          <div style="font-size:1.5rem;margin-bottom:4px;">💧</div>
+          <div class="sol-name">Solution B</div>
+          <div style="font-size:0.7rem;color:var(--text-muted);margin-top:4px;">(Unknown)</div>
+        </div>
+        <div class="solution-card" id="sol-salt" data-solution="salt" onclick="selectSolution(this)">
+          <div class="flask-icon">🫙</div>
+          <div style="font-size:1.5rem;margin-bottom:4px;">💧</div>
+          <div class="sol-name">Solution C</div>
+          <div style="font-size:0.7rem;color:var(--text-muted);margin-top:4px;">(Unknown)</div>
+        </div>
+      </div>
+      <p style="font-size:0.78rem;color:var(--text-muted);font-family:var(--font-display);text-align:center;margin-bottom:20px;">TAP A SOLUTION TO SELECT IT, THEN TAP A DROP ZONE BELOW</p>
+      <div class="drop-zones" id="drop-zones">
+        <div class="drop-zone" id="zone-acid" onclick="dropSolution('acid')">
+          <div class="drop-zone-label" style="color:var(--accent-red);">🔴 Acid</div>
+          <div class="drop-zone-hint">(Pink/Red)</div>
+          <div class="drop-zone-content" id="zone-acid-content"></div>
+        </div>
+        <div class="drop-zone" id="zone-base" onclick="dropSolution('base')">
+          <div class="drop-zone-label" style="color:var(--accent-teal);">🔵 Base</div>
+          <div class="drop-zone-hint">(Blue-Green)</div>
+          <div class="drop-zone-content" id="zone-base-content"></div>
+        </div>
+        <div class="drop-zone" id="zone-neutral" onclick="dropSolution('neutral')">
+          <div class="drop-zone-label" style="color:var(--accent-purple);">🟣 Neutral</div>
+          <div class="drop-zone-hint">(Purple)</div>
+          <div class="drop-zone-content" id="zone-neutral-content"></div>
+        </div>
+      </div>
+      <div class="feedback-box" id="s3-feedback" style="margin-top:16px;"></div>
+      <div class="complete-btn-row">
+        <button class="btn btn-secondary" onclick="resetLab()">🔄 Reset Lab</button>
+        <button class="btn btn-success" onclick="completeSection('s3')">✅ Mark Section Complete</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🔬 Science Background: Acid-Base Indicators</h3>
+      <ul class="check-list">
+        <li>Red cabbage contains <strong>anthocyanin</strong> — a natural pH indicator pigment.</li>
+        <li>Acids donate H⁺ ions; Bases donate OH⁻ ions. pH 7 = Neutral.</li>
+        <li>Vinegar (acetic acid) — pH ≈ 2–3 → turns indicator <strong style="color:#f87171;">pink/red</strong>.</li>
+        <li>Baking soda solution (sodium bicarbonate) — pH ≈ 8–9 → turns indicator <strong style="color:#2dd4bf;">blue-green</strong>.</li>
+        <li>Salt water (NaCl dissolved) — pH ≈ 7 → keeps indicator <strong style="color:#a78bfa;">purple</strong>.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: REACTION SORTING ===== -->
+  <section id="s4" class="section-page">
+    <div class="section-header">
+      <div class="section-badge"><span>🔬</span> Section 4 — Explain</div>
+      <h2>Reaction Sorting Puzzle</h2>
+      <p>Sort the chemical equations into the four types of reactions. Tap an equation, then tap the correct reaction bin. Earn the Skilled Analyst badge with 100% accuracy!</p>
+    </div>
+
+    <div class="card">
+      <h3>📦 Equation Pool</h3>
+      <p style="font-size:0.8rem;color:var(--text-muted);margin-bottom:12px;font-family:var(--font-display);">TAP AN EQUATION TO SELECT, THEN TAP THE CORRECT REACTION TYPE BELOW</p>
+      <div class="equations-pool" id="equations-pool"></div>
+
+      <div class="reaction-bins" id="reaction-bins">
+        <div class="reaction-bin" id="bin-combination" onclick="dropEquation('combination')">
+          <h4>⚡ Combination (Synthesis)</h4>
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:8px;">A + B → AB</p>
+          <div class="bin-items" id="bin-combination-items"></div>
+        </div>
+        <div class="reaction-bin" id="bin-decomposition" onclick="dropEquation('decomposition')">
+          <h4>💥 Decomposition</h4>
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:8px;">AB → A + B</p>
+          <div class="bin-items" id="bin-decomposition-items"></div>
+        </div>
+        <div class="reaction-bin" id="bin-single" onclick="dropEquation('single')">
+          <h4>🔄 Single Replacement</h4>
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:8px;">A + BC → AC + B</p>
+          <div class="bin-items" id="bin-single-items"></div>
+        </div>
+        <div class="reaction-bin" id="bin-double" onclick="dropEquation('double')">
+          <h4>🔀 Double Replacement</h4>
+          <p style="font-size:0.75rem;color:var(--text-muted);margin-bottom:8px;">AB + CD → AD + CB</p>
+          <div class="bin-items" id="bin-double-items"></div>
+        </div>
+      </div>
+      <div class="feedback-box" id="s4-feedback" style="margin-top:16px;"></div>
+      <div class="complete-btn-row">
+        <button class="btn btn-secondary" onclick="resetSorting()">🔄 Reset Puzzle</button>
+      </div>
+    </div>
+
+    <div class="badge-container" id="analyst-badge">
+      <svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" class="badge-svg">
+        <defs>
+          <radialGradient id="badgeGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" style="stop-color:#fbbf24"/>
+            <stop offset="100%" style="stop-color:#f59e0b"/>
+          </radialGradient>
+        </defs>
+        <circle cx="80" cy="80" r="76" fill="url(#badgeGrad)" opacity="0.15"/>
+        <circle cx="80" cy="80" r="70" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="8 4"/>
+        <circle cx="80" cy="80" r="58" fill="rgba(251,191,36,0.1)" stroke="#fbbf24" stroke-width="2"/>
+        <text x="80" y="55" text-anchor="middle" font-size="28">🏆</text>
+        <text x="80" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#fbbf24" font-family="monospace">SKILLED</text>
+        <text x="80" y="97" text-anchor="middle" font-size="12" font-weight="700" fill="#fbbf24" font-family="monospace">ANALYST</text>
+        <text x="80" y="116" text-anchor="middle" font-size="9" fill="#94a3b8" font-family="monospace">100% Reaction Sorting</text>
+        <!-- Stars -->
+        <text x="20" y="90" font-size="14">⭐</text>
+        <text x="126" y="90" font-size="14">⭐</text>
+        <text x="72" y="148" font-size="14">⭐</text>
+      </svg>
+      <p style="font-size:0.9rem;font-weight:700;color:var(--accent-yellow);margin-top:8px;">🎉 Congratulations! You earned the Skilled Analyst Badge!</p>
+      <div class="complete-btn-row" style="justify-content:center;">
+        <button class="btn btn-success" onclick="completeSection('s4')">✅ Mark Section Complete</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 5: ENVIRONMENT ===== -->
+  <section id="s5" class="section-page">
+    <div class="section-header">
+      <div class="section-badge"><span>🌍</span> Section 5 — Elaborate</div>
+      <h2>Chemistry and the Environment</h2>
+      <p>Chemical reactions don't just happen in labs — they shape our world, for better and worse. Explore four real-world case studies.</p>
+    </div>
+
+    <div class="card" style="padding-bottom:0;">
+      <div class="tabs-header" id="env-tabs">
+        <button class="tab-btn active" onclick="showTab('combustion',this)">🔥 Combustion</button>
+        <button class="tab-btn" onclick="showTab('rusting',this)">🏚 Rusting</button>
+        <button class="tab-btn" onclick="showTab('acidrain',this)">🌧 Acid Rain</button>
+        <button class="tab-btn" onclick="showTab('photosyn',this)">🌿 Photosynthesis</button>
+      </div>
+      <div id="tab-combustion" class="tab-content active" style="padding:20px;">
+        <div class="case-study-grid">
+          <div class="case-visual">
+            <svg width="100" height="120" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="80" width="60" height="40" rx="4" fill="#556688" opacity="0.7"/>
+              <!-- Car body -->
+              <rect x="15" y="60" width="70" height="30" rx="8" fill="#778899"/>
+              <rect x="25" y="45" width="50" height="22" rx="6" fill="#889aaa"/>
+              <!-- Windows -->
+              <rect x="28" y="48" width="18" height="14" rx="3" fill="#aaccff" opacity="0.6"/>
+              <rect x="54" y="48" width="18" height="14" rx="3" fill="#aaccff" opacity="0.6"/>
+              <!-- Wheels -->
+              <circle cx="30" cy="92" r="10" fill="#333"/>
+              <circle cx="70" cy="92" r="10" fill="#333"/>
+              <circle cx="30" cy="92" r="5" fill="#556"/>
+              <circle cx="70" cy="92" r="5" fill="#556"/>
+              <!-- Exhaust -->
+              <rect x="72" y="75" width="6" height="10" rx="2" fill="#666"/>
+              <ellipse cx="75" cy="68" rx="6" ry="8" fill="#aaaaaa" opacity="0.5"/>
+              <ellipse cx="78" cy="58" rx="8" ry="10" fill="#999999" opacity="0.35"/>
+              <ellipse cx="80" cy="46" rx="10" ry="12" fill="#888888" opacity="0.2"/>
+            </svg>
+          </div>
+          <div>
+            <h4 style="font-size:1rem;margin-bottom:8px;font-weight:700;">Combustion → Smog & Air Pollution</h4>
+            <div class="reaction-pill">Reaction Type: Combustion (rapid oxidation)</div>
+            <p style="font-size:0.87rem;color:var(--text-secondary);margin-top:12px;line-height:1.7;">When fossil fuels burn in car engines and power plants, they release CO₂, nitrogen oxides (NOₓ), and sulfur dioxide (SO₂). These mix with sunlight to form <strong style="color:var(--accent-orange);">photochemical smog</strong> — the brown haze over many cities.</p>
+            <p style="font-size:0.87rem;color:var(--text-secondary);margin-top:8px;line-height:1.7;"><strong>Environmental impact:</strong> Respiratory illness, reduced visibility, acid rain formation, greenhouse effect, and climate change.</p>
+            <div style="margin-top:10px;"><span class="tag tag-orange">CO₂ + H₂O → H₂CO₃</span></div>
+          </div>
+        </div>
+      </div>
+      <div id="tab-rusting" class="tab-content" style="padding:20px;">
+        <div class="case-study-grid">
+          <div class="case-visual">
+            <svg width="100" height="120" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="20" width="80" height="8" rx="2" fill="#cc6633"/>
+              <rect x="14" y="28" width="72" height="8" rx="2" fill="#bb5522" opacity="0.9"/>
+              <rect x="10" y="36" width="80" height="8" rx="2" fill="#cc6633"/>
+              <rect x="14" y="44" width="72" height="8" rx="2" fill="#aa4411"/>
+              <!-- Rust patches -->
+              <ellipse cx="30" cy="33" rx="12" ry="8" fill="#e07733" opacity="0.6"/>
+              <ellipse cx="65" cy="42" rx="15" ry="6" fill="#e07733" opacity="0.5"/>
+              <ellipse cx="48" cy="26" rx="10" ry="5" fill="#cc5500" opacity="0.7"/>
+              <!-- Dripping rust -->
+              <path d="M28 52 Q28 60 26 68" stroke="#cc5500" stroke-width="3" fill="none" opacity="0.6"/>
+              <path d="M60 52 Q62 62 60 72" stroke="#cc5500" stroke-width="3" fill="none" opacity="0.6"/>
+              <ellipse cx="26" cy="70" rx="4" ry="3" fill="#cc5500" opacity="0.5"/>
+              <ellipse cx="60" cy="74" rx="4" ry="3" fill="#cc5500" opacity="0.5"/>
+              <!-- House outline -->
+              <polygon points="20,80 80,80 50,55" fill="none" stroke="#778899" stroke-width="2" opacity="0.5"/>
+              <rect x="20" y="80" width="60" height="35" fill="none" stroke="#778899" stroke-width="2" opacity="0.5"/>
+              <text x="50" y="104" text-anchor="middle" font-size="8" fill="#64748b" font-family="monospace">Metal Roof</text>
+            </svg>
+          </div>
+          <div>
+            <h4 style="font-size:1rem;margin-bottom:8px;font-weight:700;">Rusting → Structural Deterioration</h4>
+            <div class="reaction-pill">Reaction Type: Oxidation (Slow Combustion)</div>
+            <p style="font-size:0.87rem;color:var(--text-secondary);margin-top:12px;line-height:1.7;">Iron reacts with oxygen and water in the air to form iron oxide (rust). This is a slow but destructive chemical process that weakens metal structures over time.</p>
+            <p style="font-size:0.87rem;color:var(--text-secondary);margin-top:8px;line-height:1.7;"><strong>Environmental impact:</strong> Weakens buildings, bridges, and rooftops in the Philippines especially in humid coastal areas, leading to costly repairs and safety hazards.</p>
+            <div style="margin-top:10px;"><span class="tag tag-red">4Fe + 3O₂ + 6H₂O → 4Fe(OH)₃</span></div>
+          </div>
+        </div>
+      </div>
+      <div id="tab-acidrain" class="tab-content" style="padding:20px;">
+        <div class="case-study-grid">
+          <div class="case-visual">
+            <svg width="100" height="120" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+              <!-- Cloud -->
+              <ellipse cx="50" cy="28" rx="32" ry="18" fill="#aaaacc" opacity="0.8"/>
+              <ellipse cx="34" cy="33" rx="18" ry="14" fill="#9999bb" opacity="0.8"/>
+              <ellipse cx="66" cy="33" rx="18" ry="14" fill="#9999bb" opacity="0.8"/>
+              <!-- Rain drops (acidic) -->
+              <ellipse cx="28" cy="55" rx="3" ry="5" fill="#4488cc" opacity="0.7"/>
+              <ellipse cx="40" cy="62" rx="3" ry="5" fill="#4488cc" opacity="0.7"/>
+              <ellipse cx="52" cy="57" rx="3" ry="5" fill="#4488cc" opacity="0.7"/>
+              <ellipse cx="64" cy="64" rx="3" ry="5" fill="#4488cc" opacity="0.7"/>
+              <ellipse cx="76" cy="56" rx="3" ry="5" fill="#4488cc" opacity="0.7"/>
+              <text x="20" y="72" font-size="8" fill="#f87171" font-family="monospace">H⁺ H⁺</text>
+              <!-- Limestone rock -->
+              <rect x="20" y="90" width="60" height="28" rx="8" fill="#c8b89a"/>
+              <ellipse cx="35" cy="98" rx="10" ry="5" fill="#b8a88a" opacity="0.6"/>
+              <ellipse cx="62" cy="105" rx="12" ry="5" fill="#b8a88a" opacity="0.6"/>
+              <!-- Erosion marks -->
+              <path d="M30 90 Q35 85 40 90" fill="#ddd0be" opacity="0.7"/>
+              <path d="M55 90 Q60 83 65 90" fill="#ddd0be" opacity="0.7"/>
+              <text x="50" y="108" text-anchor="middle" font-size="7" fill="#556" font-family="monospace">Limestone</text>
+            </svg>
+          </div>
+          <div>
+            <h4 style="font-size:1rem;margin-bottom:8px;font-weight:700;">Acid Rain → Limestone Erosion</h4>
+            <div class="reaction-pill">Reaction Type: Double Replacement / Neutralization</div>
+            <p style="font-size:0.87rem;color:var(--text-secondary);margin-top:12px;line-height:1.7;">Sulfur dioxide and nitrogen oxides from industrial emissions dissolve in rainwater to form <strong style="color:var(--accent-red);">sulfuric acid (H₂SO₄)</strong> and <strong style="color:var(--accent-red);">nitric acid (HNO₃)</strong>. When this acid rain falls on limestone (CaCO₃), it dissolves the rock.</p>
+            <p style="font-size:0.87rem;color:var(--text-secondary);margin-top:8px;line-height:1.7;"><strong>Environmental impact:</strong> Destroys statues, buildings, and natural cave formations (karst landscapes). Also acidifies soil and water bodies.</p>
+            <div style="margin-top:10px;"><span class="tag tag-red">CaCO₃ + H₂SO₄ → CaSO₄ + H₂O + CO₂</span></div>
+          </div>
+        </div>
+      </div>
+      <div id="tab-photosyn" class="tab-content" style="padding:20px;">
+        <div class="case-study-grid">
+          <div class="case-visual">
+            <svg width="100" height="120" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+              <!-- Sun -->
+              <circle cx="75" cy="22" r="14" fill="#fbbf24" opacity="0.8"/>
+              <line x1="75" y1="4" x2="75" y2="0" stroke="#fbbf24" stroke-width="2" opacity="0.6"/>
+              <line x1="90" y1="8" x2="94" y2="5" stroke="#fbbf24" stroke-width="2" opacity="0.6"/>
+              <line x1="96" y1="22" x2="100" y2="22" stroke="#fbbf24" stroke-width="2" opacity="0.6"/>
+              <!-- Tree trunk -->
+              <rect x="43" y="75" width="14" height="40" rx="4" fill="#8B6914"/>
+              <!-- Leaves -->
+              <ellipse cx="50" cy="52" rx="28" ry="30" fill="#34d399" opacity="0.85"/>
+              <ellipse cx="35" cy="60" rx="18" ry="22" fill="#2ebd87" opacity="0.8"/>
+              <ellipse cx="65" cy="60" rx="18" ry="22" fill="#2ebd87" opacity="0.8"/>
+              <!-- Arrows: CO2 in, O2 out -->
+              <text x="4" y="48" font-size="7" fill="#888" font-family="monospace">CO₂</text>
+              <text x="4" y="58" font-size="7" fill="#888" font-family="monospace">H₂O</text>
+              <path d="M22 50 L35 50" stroke="#4488cc" stroke-width="1.5" marker-end="url(#arrowB)" opacity="0.7"/>
+              <text x="74" y="48" font-size="7" fill="#34d399" font-family="monospace">O₂</text>
+              <path d="M68 46 L74 46" stroke="#34d399" stroke-width="1.5" opacity="0.7"/>
+              <!-- Chlorophyll symbol -->
+              <circle cx="50" cy="55" r="6" fill="#1a9e6a" opacity="0.6"/>
+              <text x="50" y="58" text-anchor="middle" font-size="7" fill="white" font-family="monospace">Chl</text>
+            </svg>
+          </div>
+          <div>
+            <h4 style="font-size:1rem;margin-bottom:8px;font-weight:700;">Photosynthesis → Oxygen Production</h4>
+            <div class="reaction-pill">Reaction Type: Combination / Endothermic</div>
+            <p style="font-size:0.87rem;color:var(--text-secondary);margin-top:12px;line-height:1.7;">Plants use sunlight energy, carbon dioxide from the air, and water from the soil to produce glucose and oxygen. This is the foundation of all food chains and the source of Earth's oxygen.</p>
+            <p style="font-size:0.87rem;color:var(--text-secondary);margin-top:8px;line-height:1.7;"><strong>Environmental impact:</strong> Forests and phytoplankton absorb atmospheric CO₂, reducing climate change. Deforestation disrupts this carbon sink, accelerating global warming.</p>
+            <div style="margin-top:10px;"><span class="tag tag-green">6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:20px;">
+      <h3>✍ Impact Statement</h3>
+      <p style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:12px;">Choose one case study and write a brief <strong>Impact Statement</strong>: identify the reaction type and explain the environmental effect in your own words.</p>
+      <div class="field-group">
+        <select id="case-select" style="width:100%;padding:10px 14px;background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius-sm);color:var(--text-primary);font-size:0.88rem;margin-bottom:12px;outline:none;">
+          <option value="">— Select a case study —</option>
+          <option value="combustion">Combustion / Smog</option>
+          <option value="rusting">Rusting Metal Roofs</option>
+          <option value="acidrain">Acid Rain on Limestone</option>
+          <option value="photosynthesis">Photosynthesis</option>
+        </select>
+        <textarea id="impact-statement" placeholder="Write your impact statement here. Example: 'The combustion of fossil fuels is a [reaction type]. It causes [environmental effect] because...'"></textarea>
+      </div>
+      <div class="complete-btn-row">
+        <button class="btn btn-primary" onclick="saveImpact()">💾 Save Impact Statement</button>
+        <div class="saved-badge" id="impact-saved">✓ Saved!</div>
+        <button class="btn btn-success" onclick="completeSection('s5')">✅ Mark Section Complete</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 6: QUIZ ===== -->
+  <section id="s6" class="section-page">
+    <div class="section-header">
+      <div class="section-badge"><span>📝</span> Section 6 — Evaluate</div>
+      <h2>Quiz Mode</h2>
+      <p>Test your understanding of chemical reactions, acids, bases, and environmental chemistry. 10 randomized questions.</p>
+    </div>
+
+    <div class="card">
+      <div id="quiz-start-screen">
+        <div class="quiz-icon">📝</div>
+        <h3 style="font-size:1.4rem;margin-bottom:8px;color:var(--text-primary);">Ready for the Challenge?</h3>
+        <p style="color:var(--text-secondary);margin-bottom:24px;font-size:0.9rem;">10 questions covering all topics. Earn a perfect badge for 80%+ score!</p>
+        <button class="btn btn-primary" style="font-size:1rem;padding:14px 32px;" onclick="startQuiz()">🚀 Start Quiz</button>
+      </div>
+
+      <div id="quiz-container">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <div class="question-num" id="question-num">Question 1 of 10</div>
+          <span id="quiz-timer-display" style="font-family:var(--font-display);font-size:0.9rem;color:var(--accent-orange);font-weight:700;"></span>
+        </div>
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" id="quiz-progress-fill" style="width:0%"></div>
+        </div>
+        <div class="question-text" id="question-text"></div>
+        <div class="quiz-options" id="quiz-options"></div>
+        <div class="feedback-box" id="quiz-feedback" style="margin-top:14px;"></div>
+        <div style="margin-top:18px;display:flex;justify-content:flex-end;">
+          <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" style="display:none;">Next →</button>
+        </div>
+      </div>
+
+      <div id="quiz-results">
+        <div class="score-circle glow">
+          <div class="score-number" id="final-score">0</div>
+          <div class="score-label">out of 10</div>
+        </div>
+        <h3 id="result-title" style="font-size:1.2rem;margin-bottom:8px;"></h3>
+        <p id="result-msg" style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:20px;"></p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="startQuiz()">🔄 Retry Quiz</button>
+          <button class="btn btn-success" onclick="completeSection('s6')">✅ Mark Section Complete</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 7: HOME SCIENCE HUNT ===== -->
+  <section id="s7" class="section-page">
+    <div class="section-header">
+      <div class="section-badge"><span>🏠</span> Section 7 — Extend</div>
+      <h2>Home Science Hunt</h2>
+      <p>Chemistry is right at home! Find one safe acid and one safe base from your own kitchen or bathroom. Then generate your complete lab report.</p>
+    </div>
+
+    <div class="hunt-grid">
+      <div class="hunt-card acid card">
+        <h4>🔴 Safe Household Acid</h4>
+        <div class="field-group">
+          <div class="field-label">Name of Acid (e.g., Vinegar)</div>
+          <input type="text" id="home-acid-name" placeholder="e.g., Vinegar, Lemon juice, Battery acid (car)...">
+        </div>
+        <div class="field-group">
+          <div class="field-label">How is it used at home?</div>
+          <input type="text" id="home-acid-use" placeholder="e.g., Food flavoring, cleaning agent...">
+        </div>
+        <div class="field-group">
+          <div class="field-label">Approximate pH</div>
+          <input type="text" id="home-acid-ph" placeholder="e.g., pH 2-3">
+        </div>
+      </div>
+      <div class="hunt-card base card">
+        <h4>🔵 Safe Household Base</h4>
+        <div class="field-group">
+          <div class="field-label">Name of Base (e.g., Soap)</div>
+          <input type="text" id="home-base-name" placeholder="e.g., Baking soda, Soap, Bleach...">
+        </div>
+        <div class="field-group">
+          <div class="field-label">How is it used at home?</div>
+          <input type="text" id="home-base-use" placeholder="e.g., Cleaning, baking, deodorizing...">
+        </div>
+        <div class="field-group">
+          <div class="field-label">Approximate pH</div>
+          <input type="text" id="home-base-ph" placeholder="e.g., pH 9-10">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>🔍 Safety Reflection</h3>
+      <div class="field-group">
+        <div class="field-label">Safety Precautions & Observations</div>
+        <textarea id="safety-notes" placeholder="What safety precautions should be taken when handling these household chemicals? What happens if an acid and base are mixed? What neutralization reaction would occur?"></textarea>
+      </div>
+      <div class="complete-btn-row">
+        <button class="btn btn-primary" onclick="saveHunt()">💾 Save Hunt Data</button>
+        <div class="saved-badge" id="hunt-saved">✓ Saved!</div>
+        <button class="btn btn-success" onclick="completeSection('s7')">✅ Mark Section Complete</button>
+      </div>
+    </div>
+
+    <div class="card" style="background:linear-gradient(135deg,rgba(79,142,247,0.08),rgba(167,139,250,0.08));border-color:rgba(79,142,247,0.3);">
+      <h3>📄 Generate Lab Report</h3>
+      <p style="font-size:0.88rem;color:var(--text-secondary);margin-bottom:16px;">Compile your observations, impact statement, quiz score, and home science hunt data into a printable lab report.</p>
+      <button class="btn btn-primary" style="font-size:0.95rem;" onclick="generateAndPrint()">🖨 Generate & Print Lab Report</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// ====================================================
+// === TEACHER EDIT CONFIG ============================
+// ====================================================
+const TEACHER_CONFIG = {
+  sectionTitles: [
+    "Everyday Changes (Elicit)",
+    "Famous Color Change (Engage)",
+    "Micro-Lab Challenge (Explore)",
+    "Reaction Sorting Puzzle (Explain)",
+    "Chemistry & Environment (Elaborate)",
+    "Quiz Mode (Evaluate)",
+    "Home Science Hunt (Extend)"
+  ],
+  quizQuestions: [
+    {
+      q: "Which of the following is the BEST evidence of a chemical change?",
+      options: ["Water turning to ice", "Sugar dissolving in water", "Iron turning orange-brown (rusting)", "Glass breaking"],
+      answer: 2
+    },
+    {
+      q: "What color does red cabbage indicator turn when added to an ACID?",
+      options: ["Blue-green", "Yellow", "Pink or Red", "Purple"],
+      answer: 2
+    },
+    {
+      q: "What type of reaction is: 2H₂O → 2H₂ + O₂?",
+      options: ["Combination", "Decomposition", "Single Replacement", "Double Replacement"],
+      answer: 1
+    },
+    {
+      q: "Which reaction type is represented by: A + B → AB?",
+      options: ["Decomposition", "Double Replacement", "Combination (Synthesis)", "Single Replacement"],
+      answer: 2
+    },
+    {
+      q: "Acid rain is formed when sulfur dioxide reacts with:",
+      options: ["Nitrogen gas", "Water and oxygen in the atmosphere", "Carbon dioxide", "Hydrogen gas"],
+      answer: 1
+    },
+    {
+      q: "The reaction AgNO₃ + NaCl → AgCl + NaNO₃ is an example of:",
+      options: ["Decomposition", "Combination", "Single Replacement", "Double Replacement"],
+      answer: 3
+    },
+    {
+      q: "What is the pH range of a BASE on the pH scale?",
+      options: ["pH 0-6", "pH 7 exactly", "pH 8-14", "pH 1-3"],
+      answer: 2
+    },
+    {
+      q: "The green patina on the Statue of Liberty is caused by which reaction?",
+      options: ["Decomposition of iron", "Oxidation of copper with CO₂ and H₂O", "Neutralization of acid", "Single replacement of silver"],
+      answer: 1
+    },
+    {
+      q: "Which process removes CO₂ from the atmosphere and produces O₂?",
+      options: ["Combustion", "Rusting", "Photosynthesis", "Acid rain formation"],
+      answer: 2
+    },
+    {
+      q: "Which is a characteristic of a CHEMICAL CHANGE but NOT a physical change?",
+      options: ["Change in shape", "Change in size", "Formation of a new substance", "Change in state (solid to liquid)"],
+      answer: 2
+    },
+    {
+      q: "What happens when an acid and a base are mixed together?",
+      options: ["Decomposition occurs", "Neutralization reaction produces salt and water", "A single replacement occurs", "The mixture becomes more acidic"],
+      answer: 1
+    },
+    {
+      q: "Vinegar is an example of a:",
+      options: ["Strong base", "Neutral substance", "Weak acid", "Salt solution"],
+      answer: 2
+    },
+    {
+      q: "In the reaction A + BC → AC + B, which type of reaction is this?",
+      options: ["Combination", "Decomposition", "Double Replacement", "Single Replacement"],
+      answer: 3
+    },
+    {
+      q: "Smog in cities is primarily caused by:",
+      options: ["Photosynthesis of trees", "Evaporation of water", "Combustion of fossil fuels releasing NOx and SOx", "Neutralization reactions in soil"],
+      answer: 2
+    },
+    {
+      q: "Which indicator is used to test whether a solution is an acid or base?",
+      options: ["Salt water", "Red cabbage juice", "Distilled water", "Sugar solution"],
+      answer: 1
+    }
+  ],
+  equations: [
+    { eq: "A + B → AB", type: "combination", label: "A + B → AB" },
+    { eq: "2H₂O → 2H₂ + O₂", type: "decomposition", label: "2H₂O → 2H₂ + O₂" },
+    { eq: "A + BC → AC + B", type: "single", label: "A + BC → AC + B" },
+    { eq: "AgNO₃ + NaCl → AgCl + NaNO₃", type: "double", label: "AgNO₃ + NaCl → AgCl + NaNO₃" },
+    { eq: "2Mg + O₂ → 2MgO", type: "combination", label: "2Mg + O₂ → 2MgO" },
+    { eq: "CaCO₃ → CaO + CO₂", type: "decomposition", label: "CaCO₃ → CaO + CO₂" },
+    { eq: "Zn + 2HCl → ZnCl₂ + H₂", type: "single", label: "Zn + 2HCl → ZnCl₂ + H₂" },
+    { eq: "NaOH + HCl → NaCl + H₂O", type: "double", label: "NaOH + HCl → NaCl + H₂O" }
+  ],
+  labSolutions: {
+    vinegar: { name: "Solution A (Vinegar)", correct: "acid", hint: "Vinegar is acetic acid (CH₃COOH), pH ≈ 2-3 → turns red cabbage PINK/RED" },
+    baking: { name: "Solution B (Baking Soda)", correct: "base", hint: "Baking soda (NaHCO₃) is basic, pH ≈ 8-9 → turns red cabbage BLUE-GREEN" },
+    salt: { name: "Solution C (Salt Water)", correct: "neutral", hint: "Salt water (NaCl) is neutral, pH ≈ 7 → keeps red cabbage PURPLE" }
+  }
+};
+// ====================================================
+// === END TEACHER EDIT CONFIG ========================
+// ====================================================
+
+// ===== STATE =====
+let progress = JSON.parse(localStorage.getItem('chemportal-progress') || '{}');
+let quizState = { questions: [], current: 0, score: 0, answered: false };
+let timerEnabled = false, timerMinutes = 10, timerInterval = null;
+let selectedSolution = null;
+let selectedEquation = null;
+let labPlacements = {};
+let eqPlacements = {};
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  updateProgress();
+  initEquations();
+  loadSavedData();
+  document.getElementById('q-count').textContent = TEACHER_CONFIG.quizQuestions.length;
+  // hide nav checks that aren't complete
+  document.querySelectorAll('.nav-check').forEach(c => c.style.display = 'none');
+  Object.keys(progress).forEach(k => {
+    const el = document.getElementById('check-' + k);
+    if (el) el.style.display = 'inline';
+  });
+});
+
+function loadSavedData() {
+  const obs = localStorage.getItem('chemportal-observation');
+  if (obs) {
+    document.getElementById('journal-text').value = obs;
+    document.getElementById('observations-display').textContent = obs;
+    document.getElementById('observations-card').style.display = 'block';
+  }
+  const impact = localStorage.getItem('chemportal-impact');
+  if (impact) document.getElementById('impact-statement').value = impact;
+  const impactCase = localStorage.getItem('chemportal-impact-case');
+  if (impactCase) document.getElementById('case-select').value = impactCase;
+  // Hunt data
+  ['acid-name','acid-use','acid-ph','base-name','base-use','base-ph'].forEach(k => {
+    const el = document.getElementById('home-' + k);
+    const val = localStorage.getItem('chemportal-' + k);
+    if (el && val) el.value = val;
+  });
+  const safetyNotes = localStorage.getItem('chemportal-safety');
+  if (safetyNotes) document.getElementById('safety-notes').value = safetyNotes;
+}
+
+// ===== NAVIGATION =====
+const sectionTitlesNav = {
+  s1: "Elicit: Everyday Changes",
+  s2: "Engage: Famous Color Change",
+  s3: "Explore: Micro-Lab Challenge",
+  s4: "Explain: Reaction Sorting",
+  s5: "Elaborate: Chemistry & Environment",
+  s6: "Evaluate: Quiz Mode",
+  s7: "Extend: Home Science Hunt"
+};
+
+function showSection(id, el) {
+  document.querySelectorAll('.section-page').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+  document.getElementById('topbar-title').textContent = sectionTitlesNav[id] || id;
+  if (window.innerWidth <= 900) document.getElementById('sidebar').classList.remove('open');
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// ===== PROGRESS =====
+function completeSection(id) {
+  progress[id] = true;
+  localStorage.setItem('chemportal-progress', JSON.stringify(progress));
+  updateProgress();
+  const el = document.getElementById('check-' + id);
+  if (el) { el.style.display = 'inline'; el.style.animation = 'popIn 0.4s ease'; }
+  showToast('Section marked complete! 🎉');
+}
+
+function updateProgress() {
+  const total = 7;
+  const done = Object.keys(progress).length;
+  const pct = Math.round((done / total) * 100);
+  document.getElementById('progress-bar-inner').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+}
+
+function resetProgress() {
+  if (!confirm('Reset all progress? This will clear your saved data.')) return;
+  localStorage.clear();
+  progress = {};
+  updateProgress();
+  document.querySelectorAll('.nav-check').forEach(c => c.style.display = 'none');
+  location.reload();
+}
+
+// ===== SECTION 1 =====
+function fillPrompt(btn) {
+  document.getElementById('journal-text').value = btn.textContent.replace(/^[^\s]+\s/, '');
+  document.getElementById('journal-text').focus();
+}
+
+function saveObservation() {
+  const text = document.getElementById('journal-text').value.trim();
+  if (!text) { showToast('Please write an observation first!', 'error'); return; }
+  localStorage.setItem('chemportal-observation', text);
+  document.getElementById('observations-display').textContent = text;
+  document.getElementById('observations-card').style.display = 'block';
+  showSaved('obs-saved');
+}
+
+// ===== SECTION 2 =====
+function checkAnswer(btn, isCorrect) {
+  const btns = document.querySelectorAll('#s2-options .mc-option');
+  btns.forEach(b => { b.disabled = true; b.style.pointerEvents = 'none'; });
+  const feedback = document.getElementById('s2-feedback');
+  if (isCorrect) {
+    btn.classList.add('correct');
+    feedback.textContent = '✅ Correct! A permanent color change that forms a new substance (copper carbonate hydroxide / patina) is the strongest indicator of a chemical reaction. This is both observable and measurable evidence!';
+    feedback.className = 'feedback-box show success';
+  } else {
+    btn.classList.add('wrong');
+    feedback.textContent = '❌ Not quite. The key indicator of a chemical reaction is when a new substance is formed. The color change in the Statue of Liberty produced copper carbonate hydroxide — a completely new compound!';
+    feedback.className = 'feedback-box show error';
+    // Highlight correct
+    btns[1].classList.add('correct');
+  }
+}
+
+// ===== SECTION 3: LAB =====
+function selectSolution(card) {
+  if (card.classList.contains('placed')) return;
+  document.querySelectorAll('.solution-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedSolution = card.dataset.solution;
+  document.querySelectorAll('.drop-zone').forEach(z => z.classList.add('highlight'));
+}
+
+function dropSolution(zone) {
+  if (!selectedSolution) {
+    showToast('Select a solution first!', 'error');
+    return;
+  }
+  const config = TEACHER_CONFIG.labSolutions[selectedSolution];
+  const correct = config.correct;
+  const zoneEl = document.getElementById('zone-' + zone);
+  const contentEl = document.getElementById('zone-' + zone + '-content');
+
+  if (correct === zone) {
+    labPlacements[selectedSolution] = zone;
+    zoneEl.classList.add('correct-drop');
+    contentEl.innerHTML += `<div style="font-size:0.8rem;color:var(--accent-green);margin-top:4px;">✓ ${config.name}</div>`;
+    const solCard = document.getElementById('sol-' + selectedSolution);
+    solCard.classList.remove('selected');
+    solCard.classList.add('placed');
+    document.getElementById('s3-feedback').className = 'feedback-box show success';
+    document.getElementById('s3-feedback').textContent = '✅ ' + config.hint;
+    if (Object.keys(labPlacements).length === 3) {
+      setTimeout(() => {
+        document.getElementById('s3-feedback').textContent = '🎉 Excellent! All solutions correctly sorted! Vinegar = Acid, Baking Soda = Base, Salt Water = Neutral.';
+        completeSection('s3');
+      }, 600);
+    }
+  } else {
+    zoneEl.classList.add('wrong-drop');
+    document.getElementById('s3-feedback').className = 'feedback-box show error';
+    document.getElementById('s3-feedback').textContent = '❌ Not correct. Hint: ' + config.hint;
+    setTimeout(() => zoneEl.classList.remove('wrong-drop'), 500);
+  }
+  selectedSolution = null;
+  document.querySelectorAll('.solution-card').forEach(c => c.classList.remove('selected'));
+  document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('highlight'));
+}
+
+function resetLab() {
+  labPlacements = {};
+  selectedSolution = null;
+  document.querySelectorAll('.solution-card').forEach(c => { c.classList.remove('selected','placed'); });
+  document.querySelectorAll('.drop-zone').forEach(z => { z.classList.remove('correct-drop','wrong-drop','highlight'); });
+  ['acid','base','neutral'].forEach(z => document.getElementById('zone-' + z + '-content').innerHTML = '');
+  document.getElementById('s3-feedback').className = 'feedback-box';
+}
+
+// ===== SECTION 4: REACTION SORTING =====
+function initEquations() {
+  const pool = document.getElementById('equations-pool');
+  pool.innerHTML = '';
+  const shuffled = [...TEACHER_CONFIG.equations].sort(() => Math.random() - 0.5);
+  shuffled.forEach((eq, i) => {
+    const card = document.createElement('div');
+    card.className = 'eq-card';
+    card.dataset.type = eq.type;
+    card.dataset.eq = eq.eq;
+    card.id = 'eq-' + i;
+    card.textContent = eq.label;
+    card.onclick = () => selectEquation(card);
+    pool.appendChild(card);
+  });
+  eqPlacements = {};
+  document.querySelectorAll('.bin-items').forEach(b => b.innerHTML = '');
+  document.getElementById('s4-feedback').className = 'feedback-box';
+  document.getElementById('analyst-badge').classList.remove('show');
+}
+
+function selectEquation(card) {
+  if (card.classList.contains('placed')) return;
+  document.querySelectorAll('.eq-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedEquation = card;
+  document.querySelectorAll('.reaction-bin').forEach(b => b.classList.add('highlight'));
+}
+
+function dropEquation(binType) {
+  if (!selectedEquation) { showToast('Select an equation first!', 'error'); return; }
+  const correctType = selectedEquation.dataset.type;
+  const eqText = selectedEquation.dataset.eq;
+  const binItems = document.getElementById('bin-' + binType + '-items');
+
+  const tag = document.createElement('div');
+  tag.className = 'bin-eq';
+  tag.textContent = eqText;
+
+  if (correctType === binType) {
+    tag.classList.add('correct');
+    eqPlacements[eqText] = { placed: binType, correct: true };
+    selectedEquation.classList.add('placed');
+    binItems.appendChild(tag);
+    document.getElementById('s4-feedback').className = 'feedback-box show success';
+    document.getElementById('s4-feedback').textContent = '✅ Correct! ' + getReactionExplanation(binType, eqText);
+    checkAllSorted();
+  } else {
+    tag.classList.add('wrong');
+    eqPlacements[eqText] = { placed: binType, correct: false };
+    selectedEquation.classList.add('placed');
+    binItems.appendChild(tag);
+    document.getElementById('s4-feedback').className = 'feedback-box show error';
+    document.getElementById('s4-feedback').textContent = '❌ Incorrect. That equation belongs to "' + getTypeName(correctType) + '". Check the pattern: ' + getReactionExplanation(correctType, eqText);
+  }
+
+  selectedEquation.classList.remove('selected');
+  selectedEquation = null;
+  document.querySelectorAll('.reaction-bin').forEach(b => b.classList.remove('highlight'));
+}
+
+function getTypeName(t) {
+  return { combination:'Combination', decomposition:'Decomposition', single:'Single Replacement', double:'Double Replacement' }[t] || t;
+}
+
+function getReactionExplanation(type, eq) {
+  const exps = {
+    combination: 'Two or more reactants combine to form ONE product (A + B → AB).',
+    decomposition: 'ONE reactant breaks down into two or more products (AB → A + B).',
+    single: 'One element replaces another in a compound (A + BC → AC + B).',
+    double: 'Two compounds exchange ions to form two new compounds (AB + CD → AD + CB).'
+  };
+  return exps[type] || '';
+}
+
+function checkAllSorted() {
+  const allCards = document.querySelectorAll('.eq-card');
+  const allPlaced = Array.from(allCards).every(c => c.classList.contains('placed'));
+  if (allPlaced) {
+    const allCorrect = Object.values(eqPlacements).every(v => v.correct);
+    if (allCorrect) {
+      setTimeout(() => {
+        document.getElementById('analyst-badge').classList.add('show');
+        document.getElementById('s4-feedback').textContent = '🏆 Perfect Score! You earned the Skilled Analyst badge!';
+      }, 400);
+    } else {
+      document.getElementById('s4-feedback').textContent = '📋 All placed! Some were incorrect. Click Reset to try again!';
+    }
+  }
+}
+
+function resetSorting() {
+  initEquations();
+  selectedEquation = null;
+}
+
+// ===== SECTION 5 =====
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function saveImpact() {
+  const text = document.getElementById('impact-statement').value.trim();
+  const caseVal = document.getElementById('case-select').value;
+  if (!text) { showToast('Write your impact statement first!', 'error'); return; }
+  localStorage.setItem('chemportal-impact', text);
+  localStorage.setItem('chemportal-impact-case', caseVal);
+  showSaved('impact-saved');
+}
+
+// ===== SECTION 6: QUIZ =====
+function startQuiz() {
+  document.getElementById('quiz-start-screen').style.display = 'none';
+  document.getElementById('quiz-results').style.display = 'none';
+  document.getElementById('quiz-container').style.display = 'block';
+
+  const pool = [...TEACHER_CONFIG.quizQuestions];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  quizState = { questions: pool.slice(0, 10), current: 0, score: 0, answered: false };
+  renderQuestion();
+
+  if (timerEnabled) {
+    const disp = document.querySelector('#quiz-container #quiz-timer-display') || document.getElementById('quiz-timer-display');
+    startQuizTimer();
+  }
+}
+
+function renderQuestion() {
+  const q = quizState.questions[quizState.current];
+  document.getElementById('question-num').textContent = `Question ${quizState.current + 1} of 10`;
+  document.getElementById('quiz-progress-fill').style.width = (quizState.current / 10 * 100) + '%';
+  document.getElementById('question-text').textContent = q.q;
+  document.getElementById('quiz-feedback').className = 'feedback-box';
+  document.getElementById('next-btn').style.display = 'none';
+  quizState.answered = false;
+
+  const opts = document.getElementById('quiz-options');
+  opts.innerHTML = '';
+  const shuffOpts = q.options.map((o, i) => ({ text: o, origIdx: i })).sort(() => Math.random() - 0.5);
+  const letters = ['A', 'B', 'C', 'D'];
+  shuffOpts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'quiz-option';
+    btn.textContent = letters[i] + '. ' + opt.text;
+    btn.onclick = () => selectQuizAnswer(btn, opt.origIdx === q.answer);
+    opts.appendChild(btn);
+  });
+}
+
+function selectQuizAnswer(btn, isCorrect) {
+  if (quizState.answered) return;
+  quizState.answered = true;
+  document.querySelectorAll('.quiz-option').forEach(b => b.disabled = true);
+
+  if (isCorrect) {
+    btn.classList.add('selected-correct');
+    quizState.score++;
+    document.getElementById('quiz-feedback').textContent = '✅ Correct!';
+    document.getElementById('quiz-feedback').className = 'feedback-box show success';
+  } else {
+    btn.classList.add('selected-wrong');
+    document.getElementById('quiz-feedback').textContent = '❌ Incorrect. The correct answer has been highlighted.';
+    document.getElementById('quiz-feedback').className = 'feedback-box show error';
+    // highlight correct
+    const q = quizState.questions[quizState.current];
+    document.querySelectorAll('.quiz-option').forEach(b => {
+      if (b.textContent.includes(q.options[q.answer])) b.classList.add('show-correct');
+    });
+  }
+  document.getElementById('next-btn').style.display = 'inline-flex';
+}
+
+function nextQuestion() {
+  quizState.current++;
+  if (quizState.current >= quizState.questions.length) {
+    finishQuiz();
+  } else {
+    renderQuestion();
+  }
+}
+
+function finishQuiz() {
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  document.getElementById('quiz-container').style.display = 'none';
+  document.getElementById('quiz-results').style.display = 'block';
+
+  const score = quizState.score;
+  document.getElementById('final-score').textContent = score;
+  localStorage.setItem('chemportal-quiz-score', score);
+
+  let title, msg;
+  if (score >= 9) { title = '🏆 Outstanding!'; msg = 'You have mastered chemical reactions and environmental chemistry!'; }
+  else if (score >= 8) { title = '🌟 Excellent Work!'; msg = 'Great understanding! Review the 1-2 questions you missed.'; }
+  else if (score >= 6) { title = '👍 Good Job!'; msg = 'Solid effort! Review the sections you found challenging.'; }
+  else { title = '📚 Keep Studying!'; msg = 'Review the lessons and try again — you can do it!'; }
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-msg').textContent = msg;
+
+  if (score >= 8) {
+    launchConfetti();
+    completeSection('s6');
+  }
+}
+
+// ===== QUIZ TIMER =====
+function startQuizTimer() {
+  if (timerInterval) clearInterval(timerInterval);
+  let remaining = timerMinutes * 60;
+  const display = document.createElement('span');
+  display.id = 'quiz-timer-text';
+
+  const existing = document.getElementById('quiz-timer-text');
+  if (existing) existing.remove();
+
+  const timerSpan = document.querySelector('#quiz-container [id="quiz-timer-display"]') || (() => {
+    const s = document.createElement('span');
+    s.id = 'quiz-timer-display';
+    s.style.cssText = 'font-family:var(--font-display);font-size:0.9rem;color:var(--accent-orange);font-weight:700;';
+    return s;
+  })();
+
+  timerInterval = setInterval(() => {
+    remaining--;
+    const m = Math.floor(remaining / 60).toString().padStart(2,'0');
+    const s = (remaining % 60).toString().padStart(2,'0');
+    timerSpan.textContent = `⏱ ${m}:${s}`;
+    if (remaining <= 60) timerSpan.style.color = 'var(--accent-red)';
+    if (remaining <= 0) {
+      clearInterval(timerInterval);
+      finishQuiz();
+    }
+  }, 1000);
+}
+
+// ===== CONFETTI =====
+function launchConfetti() {
+  const container = document.getElementById('confetti-container');
+  container.style.display = 'block';
+  container.innerHTML = '';
+  const colors = ['#4f8ef7','#a78bfa','#34d399','#fb923c','#fbbf24','#f87171'];
+  for (let i = 0; i < 80; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    const size = Math.random() * 10 + 6;
+    piece.style.cssText = `
+      left: ${Math.random() * 100}%;
+      width: ${size}px;
+      height: ${size}px;
+      background: ${colors[Math.floor(Math.random() * colors.length)]};
+      border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+      animation-duration: ${Math.random() * 2 + 2}s;
+      animation-delay: ${Math.random() * 1}s;
+      top: -20px;
+    `;
+    container.appendChild(piece);
+  }
+  setTimeout(() => { container.style.display = 'none'; container.innerHTML = ''; }, 4000);
+}
+
+// ===== SECTION 7 =====
+function saveHunt() {
+  ['acid-name','acid-use','acid-ph','base-name','base-use','base-ph'].forEach(k => {
+    const el = document.getElementById('home-' + k);
+    if (el) localStorage.setItem('chemportal-' + k, el.value);
+  });
+  const notes = document.getElementById('safety-notes').value;
+  localStorage.setItem('chemportal-safety', notes);
+  showSaved('hunt-saved');
+}
+
+// ===== PRINT LAB REPORT =====
+function generateAndPrint() {
+  const obs = localStorage.getItem('chemportal-observation') || '(Not completed)';
+  const impactCase = localStorage.getItem('chemportal-impact-case') || '';
+  const impact = localStorage.getItem('chemportal-impact') || '(Not completed)';
+  const quizScore = localStorage.getItem('chemportal-quiz-score') || '0';
+  const acidName = document.getElementById('home-acid-name').value || '(Not filled)';
+  const acidUse = document.getElementById('home-acid-use').value || '';
+  const baseName = document.getElementById('home-base-name').value || '(Not filled)';
+  const baseUse = document.getElementById('home-base-use').value || '';
+  const safety = document.getElementById('safety-notes').value || '(Not filled)';
+  const date = new Date().toLocaleDateString('en-PH', { year:'numeric', month:'long', day:'numeric' });
+
+  const html = `
+    <div style="font-family:Georgia,serif;max-width:700px;margin:0 auto;">
+      <div style="text-align:center;border-bottom:3px double #333;padding-bottom:20px;margin-bottom:24px;">
+        <h1 style="font-size:1.6rem;margin-bottom:4px;">⚗ Chem-Portal Lab Report</h1>
+        <p style="font-size:0.85rem;color:#666;">Chemical Reactions, Acids, Bases & Environmental Impact</p>
+        <p style="font-size:0.82rem;color:#888;">Grade 10 Science &nbsp;|&nbsp; Date: ${date}</p>
+      </div>
+      <div style="margin-bottom:20px;">
+        <h2 style="font-size:1rem;border-bottom:1px solid #ccc;padding-bottom:6px;margin-bottom:10px;">Section 1 — Everyday Changes: My Observation</h2>
+        <p style="font-size:0.9rem;line-height:1.7;color:#333;">${obs}</p>
+      </div>
+      <div style="margin-bottom:20px;">
+        <h2 style="font-size:1rem;border-bottom:1px solid #ccc;padding-bottom:6px;margin-bottom:10px;">Section 5 — Environmental Impact Statement (${impactCase || 'Case Study'})</h2>
+        <p style="font-size:0.9rem;line-height:1.7;color:#333;">${impact}</p>
+      </div>
+      <div style="margin-bottom:20px;">
+        <h2 style="font-size:1rem;border-bottom:1px solid #ccc;padding-bottom:6px;margin-bottom:10px;">Section 6 — Quiz Score</h2>
+        <p style="font-size:0.9rem;"><strong>Score: ${quizScore} / 10</strong></p>
+      </div>
+      <div style="margin-bottom:20px;">
+        <h2 style="font-size:1rem;border-bottom:1px solid #ccc;padding-bottom:6px;margin-bottom:10px;">Section 7 — Home Science Hunt</h2>
+        <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+          <tr style="background:#f0f0f0;">
+            <th style="padding:8px;text-align:left;border:1px solid #ccc;">Type</th>
+            <th style="padding:8px;text-align:left;border:1px solid #ccc;">Substance</th>
+            <th style="padding:8px;text-align:left;border:1px solid #ccc;">Use</th>
+          </tr>
+          <tr>
+            <td style="padding:8px;border:1px solid #ccc;">🔴 Acid</td>
+            <td style="padding:8px;border:1px solid #ccc;">${acidName}</td>
+            <td style="padding:8px;border:1px solid #ccc;">${acidUse}</td>
+          </tr>
+          <tr>
+            <td style="padding:8px;border:1px solid #ccc;">🔵 Base</td>
+            <td style="padding:8px;border:1px solid #ccc;">${baseName}</td>
+            <td style="padding:8px;border:1px solid #ccc;">${baseUse}</td>
+          </tr>
+        </table>
+        <p style="margin-top:10px;font-size:0.88rem;"><strong>Safety Notes:</strong> ${safety}</p>
+      </div>
+      <div style="margin-top:32px;border-top:1px solid #ccc;padding-top:12px;text-align:center;font-size:0.78rem;color:#888;">
+        Generated by Chem-Portal • Grade 10 Science • ${date}
+      </div>
+    </div>
+  `;
+
+  document.getElementById('printable-content').innerHTML = html;
+  window.print();
+}
+
+function printReport() {
+  generateAndPrint();
+}
+
+// ===== TEACHER TOOLS =====
+function openTeacherModal() {
+  document.getElementById('teacher-modal').classList.add('show');
+}
+function closeTeacherModal() {
+  document.getElementById('teacher-modal').classList.remove('show');
+}
+
+function generateGroups() {
+  const names = document.getElementById('student-names-input').value.trim().split('\n').map(n => n.trim()).filter(Boolean);
+  const numGroups = parseInt(document.getElementById('num-groups').value);
+  if (names.length < 2) { document.getElementById('groups-output').textContent = 'Please enter at least 2 student names.'; return; }
+  if (numGroups < 2 || numGroups > names.length) { document.getElementById('groups-output').textContent = 'Invalid number of groups.'; return; }
+
+  const shuffled = [...names].sort(() => Math.random() - 0.5);
+  const groups = Array.from({ length: numGroups }, () => []);
+  shuffled.forEach((name, i) => groups[i % numGroups].push(name));
+
+  let output = '';
+  groups.forEach((g, i) => {
+    output += `GROUP ${i + 1}:\n`;
+    g.forEach(n => output += `  • ${n}\n`);
+    output += '\n';
+  });
+  document.getElementById('groups-output').textContent = output;
+}
+
+function copyGroups() {
+  const text = document.getElementById('groups-output').textContent;
+  navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard!')).catch(() => showToast('Could not copy.', 'error'));
+}
+
+function enableTimer() {
+  timerMinutes = parseInt(document.getElementById('timer-minutes').value) || 10;
+  timerEnabled = true;
+  document.getElementById('timer-status').textContent = `Timer: ON (${timerMinutes} min)`;
+  document.getElementById('timer-status').style.color = 'var(--accent-green)';
+  showToast('Timer enabled for Quiz section!');
+}
+
+function disableTimer() {
+  timerEnabled = false;
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+  document.getElementById('timer-status').textContent = 'Timer: OFF';
+  document.getElementById('timer-status').style.color = 'var(--text-muted)';
+}
+
+// ===== THEME =====
+function toggleTheme() {
+  const html = document.documentElement;
+  const current = html.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  html.setAttribute('data-theme', next);
+  document.querySelector('[title="Toggle Theme"]').textContent = next === 'dark' ? '🌙' : '☀️';
+  localStorage.setItem('chemportal-theme', next);
+}
+
+// Load saved theme
+const savedTheme = localStorage.getItem('chemportal-theme');
+if (savedTheme) {
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  document.addEventListener('DOMContentLoaded', () => {
+    const btn = document.querySelector('[title="Toggle Theme"]');
+    if (btn) btn.textContent = savedTheme === 'dark' ? '🌙' : '☀️';
+  });
+}
+
+// ===== HELPERS =====
+function showSaved(id) {
+  const el = document.getElementById(id);
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+function showToast(msg, type = 'success') {
+  let toast = document.getElementById('toast-msg');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'toast-msg';
+    toast.style.cssText = `
+      position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:8px;
+      font-size:0.85rem;font-family:monospace;font-weight:600;z-index:500;
+      transition:all 0.3s ease;transform:translateY(60px);opacity:0;
+    `;
+    document.body.appendChild(toast);
+  }
+  toast.textContent = msg;
+  toast.style.background = type === 'success' ? 'var(--accent-green)' : 'var(--accent-red)';
+  toast.style.color = 'white';
+  toast.style.transform = 'translateY(0)';
+  toast.style.opacity = '1';
+  setTimeout(() => { toast.style.transform = 'translateY(60px)'; toast.style.opacity = '0'; }, 2500);
+}
+
+// Close modal on outside click
+document.getElementById('teacher-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeTeacherModal();
+});
+</script>
+</body>
+</html>
